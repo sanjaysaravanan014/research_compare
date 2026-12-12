@@ -1,10 +1,10 @@
 # Compare — Multi-Agent Research Paper Comparison Assistant
 
 **Compare** is a stateful multi-agent Retrieval-Augmented Generation (RAG) workspace built with **LangGraph**, **Google Gemini**, **ChromaDB**, **PyMuPDF**, **Pydantic**, and **Streamlit**. Upload multiple academic PDFs simultaneously, retrieve balanced evidence across every paper, synthesize structured cross-paper comparisons with exact page and section citations, detect incomparable experimental setups, and export verified reports.
-DEMO-https://researchcompare-wskn6xru92cmy7wxer95t7.streamlit.app/
 ---
 
 ## 1. Overview & Key Features
+DEMO-https://researchcompare-wskn6xru92cmy7wxer95t7.streamlit.app/
 
 Single-paper QA tools break down when comparing multiple research papers side by side:
 - Long papers crowd out shorter papers in naive top-k vector search.
