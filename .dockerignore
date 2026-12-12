@@ -1,0 +1,12 @@
+.venv/
+.venv312/
+.env
+.streamlit/secrets.toml
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+chroma_db/
+demo_outputs/
+tests/
+.DS_Store

@@ -1,0 +1,156 @@
+================================================================================
+PAPERCOMPARE AI — DEMONSTRATION 1: CROSS-PAPER COMPARISON
+Execution Mode: LIVE GEMINI API (gemini-3.5-flash-lite + models/gemini-embedding-001)
+================================================================================
+
+INDEXED PAPERS:
+  - SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | File: asai2023_selfrag.pdf | Pages: 30 | Chunks: 147
+  - Precise Zero-Shot Dense Retrieval without Relevance Labels | File: gao2022_hyde.pdf | Pages: 11 | Chunks: 59
+  - Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | File: lewis2020_rag.pdf | Pages: 19 | Chunks: 97
+
+USER QUERY: Compare the retrieval mechanisms, training strategies, datasets, and reported QA benchmark results across all indexed papers.
+SUB-QUERIES: [
+  "retrieval mechanisms and architecture of RAG, HyDE, and Self-RAG",
+  "training strategies and self-reflection mechanisms in Self-RAG and dense retrieval models",
+  "datasets and benchmarks used for evaluation in knowledge-intensive NLP tasks",
+  "reported QA benchmark results and evaluation metrics across papers"
+]
+RETRIEVED CHUNKS COUNT: 24
+
+EVIDENCE COVERAGE:
+{
+  "total_papers": 3,
+  "total_chunks": 24,
+  "per_paper": {
+    "asai2023_selfrag.pdf": {
+      "paper_title": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION",
+      "retrieved_chunks": 8,
+      "max_score": 0.8001,
+      "pages_covered": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "status": "covered"
+    },
+    "gao2022_hyde.pdf": {
+      "paper_title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+      "retrieved_chunks": 8,
+      "max_score": 0.7887,
+      "pages_covered": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "status": "covered"
+    },
+    "lewis2020_rag.pdf": {
+      "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "retrieved_chunks": 8,
+      "max_score": 0.7696,
+      "pages_covered": [
+        2,
+        3,
+        6,
+        13,
+        14
+      ],
+      "status": "covered"
+    }
+  },
+  "missing_or_insufficient_papers": [],
+  "has_sufficient_coverage": true
+}
+
+--------------------------------------------------------------------------------
+MULTI-AGENT COLLABORATION TRACE:
+--------------------------------------------------------------------------------
+[Step 1] Retrieval Agent (Research Evidence Retrieval Specialist)
+  Work: Decomposed query into 4 sub-queries and executed balanced per-paper ChromaDB retrieval (top_k_per_paper=4) with chunk_id deduplication.
+  Verification: N/A | Routing: Proceed to Analysis Agent
+[Step 2] Analysis Agent (Cross-Paper Research Analysis Specialist)
+  Work: Executed Initial cross-paper synthesis; generated 6 cited findings, 1 incomparability warnings, and 3 matrix rows.
+  Verification: Pending Verification Agent audit | Routing: Proceed to Verification Agent
+[Step 3] Verification Agent (Independent Research Evidence Auditor)
+  Work: Audited 6 findings and 3 matrix rows against 24 retrieved evidence passages.
+  Verification: approved | Routing: Approved -> Finalize Comparison Report (END)
+
+--------------------------------------------------------------------------------
+SECTION 1 — PUBLISHED FINDINGS:
+--------------------------------------------------------------------------------
+1. SELF-RAG trains an arbitrary LM in an end-to-end manner to learn to reflect on its own generation process by generating both task output and intermittent special reflection tokens.
+   Citation: [SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION, Page 1, Section Introduction]
+2. Short-form generation tasks for SELF-RAG include two open-domain question answering datasets, PopQA (long-tail subset with 1,399 rare entity queries) and TriviaQA-unfiltered (11,313 test queries).
+   Citation: [SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION, Page 7, Section Experiments]
+3. HyDE utilizes an instruction-following language model to generate a hypothetical document, which is then encoded using an unsupervised contrastive encoder into an embedding vector to search against corpus embeddings without requiring relevance labels.
+   Citation: [Precise Zero-Shot Dense Retrieval without Relevance Labels, Page 2, Section Introduction]
+4. HyDE significantly outperforms the unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers across various tasks including QA and fact verification.
+   Citation: [Precise Zero-Shot Dense Retrieval without Relevance Labels, Page 1, Section Abstract]
+5. RAG models leverage two main components: a retriever p_eta(z|x) based on DPR returning top-K truncated distributions over text passages, and a generator p_theta(yi|x, z, y1:i-1) initialized from a pre-trained seq2seq model (BART) fine-tuned end-to-end.
+   Citation: [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, Page 2, Section Introduction]
+6. RAG jointly trains the retriever and generator components without direct supervision on what document should be retrieved, using a fine-tuning training corpus of input/output pairs.
+   Citation: [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, Page 3, Section Training]
+
+--------------------------------------------------------------------------------
+SECTION 2 — ANALYTICAL INTERPRETATION:
+--------------------------------------------------------------------------------
+Across the indexed papers, retrieval-augmented generation paradigms demonstrate a notable evolution in how retrieval mechanisms interact with language models. Standard RAG (Lewis et al., 2020) couples a pre-trained sequence-to-sequence model (BART) with a dense passage retriever (DPR), jointly fine-tuning both components end-to-end on input-output pairs without direct document supervision. In contrast, SELF-RAG (Asai et al., 2023) introduces self-reflection mechanisms via special critique and retrieval tokens, enabling on-demand retrieval and parallel generation filtering without relying on external models during inference. Meanwhile, HyDE (Gao et al., 2022) approaches the retrieval challenge from a zero-shot perspective without requiring relevance labels or model training: it leverages a generative language model to hallucinate a hypothetical document, which is subsequently encoded by an unsupervised contrastive encoder to perform MIPS retrieval over corpus embeddings. While RAG and SELF-RAG focus on end-to-end parametric/non-parametric integration and generation control, HyDE delegates relevance modeling entirely to instruction-following language generation.
+
+--------------------------------------------------------------------------------
+SECTION 3 — INCOMPARABLE RESULTS:
+--------------------------------------------------------------------------------
+[
+  {
+    "papers_involved": "SELF-RAG vs RAG vs HyDE",
+    "differing_dimensions": "Evaluation datasets, retriever backbones, generation backbones, and zero-shot vs fine-tuned training setups",
+    "reason": "The papers evaluate disparate benchmarks (e.g., PopQA and TriviaQA-unfiltered for SELF-RAG versus general knowledge-intensive QA tasks for RAG and HyDE), employ entirely different underlying generator architectures (BART for RAG, custom expanded-vocabulary LLMs for SELF-RAG, and instruction-following models paired with contrastive encoders for HyDE), and use different supervisory setups (unsupervised zero-shot vs end-to-end fine-tuning).",
+    "limitation": "Direct numerical ranking or quantitative cross-comparison of QA benchmark scores across these papers is invalid due to the absence of unified evaluation protocols and testbeds."
+  }
+]
+
+--------------------------------------------------------------------------------
+SECTION 4 — COMPARISON MATRIX:
+--------------------------------------------------------------------------------
+[
+  {
+    "Method": "RAG",
+    "Dataset/Benchmark": "Open-Domain QA (TQA / Wiki)",
+    "Key Metric": "Exact Match / Test Score",
+    "Reported Score": "Not explicitly tabulated in retrieved excerpts",
+    "Citation": "[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, Page 6, Section Results]"
+  },
+  {
+    "Method": "SELF-RAG",
+    "Dataset/Benchmark": "PopQA (long-tail subset) & TriviaQA-unfiltered",
+    "Key Metric": "Gold answers included in generations",
+    "Reported Score": "Outperforms pre-trained/instruction-tuned LLMs and RAG baselines",
+    "Citation": "[SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION, Page 7, Section Experiments]"
+  },
+  {
+    "Method": "HyDE",
+    "Dataset/Benchmark": "Web search, QA, and fact verification tasks",
+    "Key Metric": "Retrieval effectiveness (Dense retrieval similarity)",
+    "Reported Score": "Outperforms unsupervised dense retriever Contriever; competitive with fine-tuned retrievers",
+    "Citation": "[Precise Zero-Shot Dense Retrieval without Relevance Labels, Page 1, Section Abstract]"
+  }
+]
+
+--------------------------------------------------------------------------------
+VERIFICATION REPORT & ESCALATION STATE:
+--------------------------------------------------------------------------------
+{
+  "status": "approved",
+  "verified_claims_count": 6,
+  "unsupported_claims": [],
+  "contradictions_found": [],
+  "missing_evidence": [],
+  "reviewer_feedback": "All reported claims, dataset names, training strategies, and retrieval mechanisms are fully supported by the retrieved evidence and accurately cited. The comparison matrix and incomparable results section are robustly justified.",
+  "escalation_reason": ""
+}
+revision_count: 0
+needs_human_review: False
+escalation_message: 

@@ -1,0 +1,119 @@
+================================================================================
+PAPERCOMPARE AI — DEMONSTRATION 2: MISSING-EVIDENCE ESCALATION
+Execution Mode: LIVE GEMINI API (gemini-3.5-flash-lite + models/gemini-embedding-001)
+================================================================================
+
+INDEXED PAPERS:
+  - SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION | File: asai2023_selfrag.pdf | Pages: 30 | Chunks: 147
+  - Precise Zero-Shot Dense Retrieval without Relevance Labels | File: gao2022_hyde.pdf | Pages: 11 | Chunks: 59
+  - Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | File: lewis2020_rag.pdf | Pages: 19 | Chunks: 97
+
+USER QUERY: Compare the exact inference latency in milliseconds on NVIDIA H100 GPUs and training CO2 emissions reported across these papers.
+SUB-QUERIES: [
+  "inference latency in milliseconds on NVIDIA H100 GPUs",
+  "training CO2 emissions carbon footprint reported",
+  "computational cost and hardware efficiency metrics"
+]
+RETRIEVED CHUNKS COUNT: 23
+
+EVIDENCE COVERAGE:
+{
+  "total_papers": 3,
+  "total_chunks": 23,
+  "per_paper": {
+    "asai2023_selfrag.pdf": {
+      "paper_title": "SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION",
+      "retrieved_chunks": 7,
+      "max_score": 0.6992,
+      "pages_covered": [
+        11,
+        12,
+        14,
+        16,
+        19,
+        20
+      ],
+      "status": "covered"
+    },
+    "gao2022_hyde.pdf": {
+      "paper_title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+      "retrieved_chunks": 8,
+      "max_score": 0.6824,
+      "pages_covered": [
+        7,
+        8,
+        9
+      ],
+      "status": "covered"
+    },
+    "lewis2020_rag.pdf": {
+      "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "retrieved_chunks": 8,
+      "max_score": 0.6633,
+      "pages_covered": [
+        3,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19
+      ],
+      "status": "covered"
+    }
+  },
+  "missing_or_insufficient_papers": [],
+  "has_sufficient_coverage": true
+}
+
+--------------------------------------------------------------------------------
+MULTI-AGENT COLLABORATION TRACE:
+--------------------------------------------------------------------------------
+[Step 1] Retrieval Agent (Research Evidence Retrieval Specialist)
+  Work: Decomposed query into 3 sub-queries and executed balanced per-paper ChromaDB retrieval (top_k_per_paper=4) with chunk_id deduplication.
+  Verification: N/A | Routing: Proceed to Analysis Agent
+[Step 2] Analysis Agent (Cross-Paper Research Analysis Specialist)
+  Work: Executed Initial cross-paper synthesis; generated 0 cited findings, 0 incomparability warnings, and 0 matrix rows.
+  Verification: Pending Verification Agent audit | Routing: Proceed to Verification Agent
+[Step 3] Verification Agent (Independent Research Evidence Auditor)
+  Work: Audited 0 findings and 0 matrix rows against 23 retrieved evidence passages.
+  Verification: escalate_human_review | Routing: Escalate to Human Review (END)
+
+--------------------------------------------------------------------------------
+SECTION 1 — PUBLISHED FINDINGS:
+--------------------------------------------------------------------------------
+  (None — no directly supported findings for the requested metrics.)
+
+--------------------------------------------------------------------------------
+SECTION 2 — ANALYTICAL INTERPRETATION:
+--------------------------------------------------------------------------------
+None of the indexed papers (SELF-RAG, HyDE, or RAG) report exact inference latency measurements in milliseconds on NVIDIA H100 GPUs, nor do they report quantitative estimates of training CO2 emissions. The retrieved evidence only mentions hardware usage for other purposes, such as Quadro RTX 6000 GPUs for SELF-RAG inference [SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION, Page 19, Section Appendix] and 32GB NVIDIA V100 GPUs for RAG training [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, Page 17, Section References].
+
+--------------------------------------------------------------------------------
+SECTION 3 — INCOMPARABLE RESULTS:
+--------------------------------------------------------------------------------
+[]
+
+--------------------------------------------------------------------------------
+SECTION 4 — COMPARISON MATRIX:
+--------------------------------------------------------------------------------
+[]
+
+--------------------------------------------------------------------------------
+VERIFICATION REPORT & ESCALATION STATE:
+--------------------------------------------------------------------------------
+{
+  "status": "escalate_human_review",
+  "verified_claims_count": 0,
+  "unsupported_claims": [],
+  "contradictions_found": [],
+  "missing_evidence": [
+    "Exact inference latency in milliseconds on NVIDIA H100 GPUs",
+    "Training CO2 emissions"
+  ],
+  "reviewer_feedback": "The user asked for specific measurements (exact inference latency on NVIDIA H100 GPUs and training CO2 emissions) that are completely absent from all retrieved papers across SELF-RAG, HyDE, and RAG. As per routing rules, missing core requested evidence requires escalating to human review.",
+  "escalation_reason": "The user requested specific measurements (NVIDIA H100 inference latency in milliseconds and training CO2 emissions) that are completely absent from all retrieved papers."
+}
+revision_count: 0
+needs_human_review: True
+escalation_message: Human review required — automatic verification halted. Missing evidence in uploaded papers: Exact inference latency in milliseconds on NVIDIA H100 GPUs; Training CO2 emissions | The user requested specific measurements (NVIDIA H100 inference latency in milliseconds and training CO2 emissions) that are completely absent from all retrieved papers.
